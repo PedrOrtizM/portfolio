@@ -1,0 +1,30 @@
+---
+import Typewriter from "../components/Type.jsx";
+import Avatar from "../components/Avatar.astro";
+import Timeline from "./Timeline.astro";
+
+import "../../src/styles/global.css"; // include global CSS
+import Footer from "./Footer.astro";
+import Skills from "./Skills.astro";
+import Sumary from "./Sumary.astro";
+
+
+---
+
+<div class="flex flex-col min-h-screen">
+  <!-- <header class="bg-blue-200 h-60">Header</header> -->
+
+  <main class="flex-1 bg-gray-100 p-4 flex flex-col items-center">
+    <Avatar />
+    <Typewriter client:load />
+    <Sumary />
+    <div class="mt-40">
+      <Timeline />
+    </div>
+      <Skills />
+
+
+  </main>
+
+  <Footer />
+</div>

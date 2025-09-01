@@ -1,0 +1,107 @@
+---
+import Icon from "../components/Icon.astro";
+import Badget from "../components/Badget.astro";
+
+const experiences = [
+  {
+    role: "Lead Developer",
+    company: "Wolox, Part Of Accenture",
+    current: true,
+    startDate: "Sep 2021",
+    description:
+      "• Led development of a simulation web app using Angular, AWS AppSync, and GraphQL for oil extraction companies, including a custom refinery diagram library. • Developed and maintained a healthcare mobile app with Ionic, adding features and managing deployments through Azure Pipelines.",
+    icon: "astro",
+    tech: [
+      { icon: "angular", name: "Angular" },
+      { icon: "Graphql", name: "GraphQL" },
+      { icon: "rxjs", name: "Rxjs" },
+    ],
+  },
+  {
+    role: "Front End Developer",
+    company: "Bancolombia",
+    startDate: "Feb 2021 – Sep 2021",
+    description:
+      "Contributed to the design and deployment of a design system using Angular, JavaScript, Atomic Design, AWS infrastructure, and JFrog Artifactory to ensure scalable and efficient delivery.",
+    icon: "astro",
+    tech: [
+      { icon: "html", name: "HTML" },
+      { icon: "css", name: "CSS" },
+      { icon: "javascript", name: "Javascript" },
+    ],
+  },
+
+  {
+    role: "Front Developer",
+    company: "Accenture",
+    startDate: "Feb 2019 – Feb 2021",
+    description:
+      "Developed Angular web applications for a major bank, integrating AWS infrastructure and Azure DevOps CI/CD pipelines to help SMEs manage finances and create alternative payment methods.",
+    icon: "astro",
+    tech: [
+      { icon: "html", name: "HTML" },
+      { icon: "css", name: "CSS" },
+      { icon: "javascript", name: "Javascript" },
+    ],
+  },
+];
+---
+<div class="max-w-3xl mx-auto">
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-10 tracking-tight text-center">
+    Experience
+  </h2>
+
+  <ol class="relative border-s border-gray-200 dark:border-gray-700">
+    <!-- Indicador inicial -->
+  
+    {
+      experiences.map((exp) => (
+        <li class="mb-12 ms-8 group">
+          {/* Icono */}
+          <span class="absolute flex items-center justify-center w-10 h-10 bg-white dark:bg-gray-800 rounded-full -start-5 border border-gray-200 dark:border-gray-600 shadow-sm group-hover:scale-105 transition-transform">
+            <Icon icon={exp.icon} />
+          </span>
+  
+          {/* Card */}
+          <div class="p-5 bg-gradient-to-b from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+            <span class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">
+              {exp.company}
+            </span>
+  
+            <h3 class="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
+              {exp.role}
+              {exp.current && (
+                <span class="ml-3 px-2 py-0.5 text-xs font-medium rounded bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
+                  Current
+                </span>
+              )}
+            </h3>
+  
+            <time class="block mb-4 text-sm text-gray-500 dark:text-gray-400">
+              {exp.startDate}
+            </time>
+  
+            <p class="mb-6 text-gray-700 dark:text-gray-300 leading-relaxed text-[15px]">
+              {exp.description}
+            </p>
+  
+            <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+              <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-3">
+                Main technologies
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                {exp.tech.map((t) => (
+                  <span class="hover:scale-105 transition-transform">
+                    <Badget icon={t.icon} name={t.name} />
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+    
+  </ol>
+  
+</div>

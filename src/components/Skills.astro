@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+const skills = [
+  { icon: "html", name: "HTML", level: 5 },
+  { icon: "css", name: "CSS", level: 5 },
+  { icon: "javascript", name: "JavaScript", level: 4 },
+  { icon: "angular", name: "Angular", level: 4 },
+];
+---
+
+<div class="max-w-3xl mx-auto mb-10">
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8 tracking-tight text-center">
+    Skills
+  </h2>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+    {skills.map((skill) => (
+      <div class="flex flex-col items-center text-center">
+        <div class="p-4 bg-gray-100 dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <Icon size="w-10 h-10" icon={skill.icon} />
+        </div>
+        <span class="mt-3 text-sm font-medium text-gray-800 dark:text-gray-200">
+          {skill.name}
+        </span>
+        {/* Nivel visual con puntos */}
+        <div class="flex gap-1 mt-2">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span
+              class={`w-2 h-2 rounded-full ${
+                i < skill.level
+                  ? "bg-blue-500"
+                  : "bg-gray-300 dark:bg-gray-600"
+              }`}
+            ></span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

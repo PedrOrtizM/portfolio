@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+
+export interface Props {
+  icon: string;
+  name: string;
+}
+
+const { icon, name } = Astro.props as Props;
+---
+
+<div
+  class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 font-medium text-sm tracking-wide shadow-sm border border-gray-300 dark:border-gray-600 hover:scale-105 transition-transform duration-200 w-fit"
+>
+  <Icon size="w-4 h-4" icon={icon} />
+  <span>{name}</span>
+</div>

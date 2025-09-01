@@ -1,0 +1,54 @@
+---
+const skills = [
+  { name: "Angular", level: 90 },
+  { name: "Ionic", level: 85 },
+  { name: "React Native", level: 80 },
+  { name: "REST APIs", level: 95 },
+  { name: "GraphQL", level: 75 },
+  { name: "AWS", level: 70 }
+];
+---
+
+<section class="max-w-3xl mx-auto px-4 mt-12">
+  <h2 class="text-xl font-bold text-center mb-8">Skills</h2>
+
+  <div class="space-y-6" id="skills-container">
+    {skills.map((skill) => (
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{skill.name}</span>
+          <span class="text-sm text-gray-500 dark:text-gray-400">{skill.level}%</span>
+        </div>
+        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+          <div 
+            class="progress-bar bg-blue-500 h-3 rounded-full transition-all duration-1000 ease-out" 
+            style="width: 0%"
+            data-level={skill.level}
+          ></div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bars = entry.target.querySelectorAll('.progress-bar');
+          bars.forEach(bar => {
+            const level = bar.dataset.level;
+            bar.style.width = level + '%';
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const skillsContainer = document.getElementById('skills-container');
+    if (skillsContainer) {
+      observer.observe(skillsContainer);
+    }
+  });
+</script>
